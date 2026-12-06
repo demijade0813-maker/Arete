@@ -8,11 +8,11 @@ Arete 是为一个人设计的 iPhone 生活手账。可以在早上确认计划
 
 ## 我想装到自己的 iPhone
 
-**只有 Windows 和 iPhone 时**，可使用随工程提供的手动云端编译流程生成待签名 IPA，再从 Windows 用 AltStore Classic 安装。[Windows 分步安装指南](Docs/INSTALLATION.md#只有-windows-和-iphone)
+**只有 Windows 和 iPhone 也可以安装。** 离线 V0.1 已在 GitHub 云端 Mac 编译。登录 GitHub 下载压缩包，在电脑上解压得到 `Arete.ipa`。如果项目目录里已有这个文件，可以直接开始安装。[下载 iPhone 安装包](https://github.com/demijade0813-maker/Arete/actions/runs/47596317840/artifacts/15964923011)
 
-先把源码压缩包传到一台可以使用 Xcode 的 Mac，解压后双击 `Arete.xcodeproj`。保留整个解压目录。手机上的「文件」App 可以保存压缩包；要在主屏幕点开日臻，还需要 Mac 为你的 iPhone 构建和签名。目前交付的是离线 V0.1 源码，尚待 Apple 平台构建和真机验收。
+首次安装需要用数据线把 iPhone 接到 Windows 电脑，借助 AltStore Classic，用自己的 Apple Account 给应用签名。安装包适用于 iOS 17 或更高版本，实际 iPhone 运行待验收。[Windows 中文分步安装指南](Docs/INSTALLATION.md#只有-windows-和-iphone)
 
-**第一次安装请看 [中文分步安装指南](Docs/INSTALLATION.md)。** 普通个人 Apple Account 可以先尝试基础功能。工程默认关闭可选的 HealthKit 能力，无需购买 AI 服务或填写 API 密钥。
+有 Mac 时，可以解压完整源码，用 Xcode 打开 `Arete.xcodeproj`。基础版提供手动睡眠记录和本地 Ari，可选的 HealthKit 需另行启用。[Mac 安装与健康数据设置](Docs/INSTALLATION.md#使用自己的或借来的-mac)
 
 ## 第一天怎么用
 

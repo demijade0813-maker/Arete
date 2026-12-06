@@ -4,13 +4,17 @@
 
 ## 只有 Windows 和 iPhone
 
-1. 在 Windows 安装并登录 [GitHub Desktop](https://desktop.github.com/download/)。选择 **File → Add local repository**，选择本机已有的 Arete 工程目录（里面有隐藏的 `.git` 文件夹）。
-2. 在你同意把工程源码存入自己的 GitHub 后，点 **Publish repository**，勾选 **Keep this code private**。确认你账户的 GitHub Actions 可用额度；私有仓库的 macOS 构建会消耗额度，超出后可能收费。[GitHub 计费说明](https://docs.github.com/en/actions/concepts/billing-and-usage)
-3. 在浏览器打开刚创建的仓库，在 **Actions → Build Arete for iPhone → Run workflow** 选择 **main** 并运行。等到绿色对勾后，进入这次运行，在页面底部 **Artifacts** 下载 **Arete-iPhone**，在 Windows 解压一次，得到 **Arete.ipa**。保留 IPA 文件本身。若出现红叉，可在 **Build for a physical iPhone** 中查看第一条编译错误。该流程只生成待签名的真机包，当前尚未运行。
-4. 按 [AltStore Classic 的 Windows 官方图文指南](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows) 配好 Apple 组件和 AltServer，用线连接并信任手机，通过自己的 Apple Account 安装 AltStore，按提示开启 iPhone 开发者模式。
-5. 将 **Arete.ipa** 传到 iPhone 的「文件」App，在手机的 **AltStore Classic → My Apps → ＋** 中选中它。签名并安装成功后，主屏幕会出现日臻。免费个人签名通常七天到期，保持 Windows 上的 AltServer 运行，并让手机和电脑在同一网络，便于 AltStore 刷新。可在 My Apps 点 **Refresh All**。[AltStore 刷新说明](https://faq.altstore.io/altstore-classic/your-altstore)
+1. **找到安装包。** Windows 工程目录中已有 `Arete.ipa` 时直接使用。也可以登录 GitHub，在构建记录底部的 **Artifacts** 下载 **Arete-iPhone**，解压一次得到同一文件。[本次编译的压缩包](https://github.com/demijade0813-maker/Arete/actions/runs/47596317840/artifacts/15964923011)
+2. **首次配置电脑和手机。** 按官方指南在 Windows 配好 iTunes、iCloud 和 AltServer，用数据线连接并解锁 iPhone，在手机上点「信任」。点击电脑右下角的 AltServer 图标，选择 **Install AltStore → 你的 iPhone**，用自己的 Apple Account 签名。按手机提示信任该开发者，并在「设置 → 隐私与安全性 → 开发者模式」中开启开发者模式。[AltStore Windows 官方图文指南](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows)
+3. **安装日臻。** 将 `Arete.ipa` 保存到 iPhone 的「文件」App，例如通过 iCloud 云盘传送。保持 AltServer 运行，在手机打开 **AltStore Classic → My Apps → ＋**，选择 `Arete.ipa`，安装成功后从主屏幕打开日臻。
+
+免费个人签名的有效期为七天。手机和运行 AltServer 的电脑连在同一网络时，可在到期前点 **My Apps → Refresh All** 续签。[AltStore 刷新说明](https://faq.altstore.io/altstore-classic/your-altstore)
 
 此流程保留手动睡眠记录、本地 Ari 等基础功能。系统健康数据读取需要额外配置 HealthKit 签名能力。云端编译阶段无需 Apple 密码、证书或手机里的个人记录。
+
+### 下载链接过期后重新编译
+
+登录仓库所有者的 GitHub 账户，打开 **Actions → Build Arete for iPhone → Run workflow**，选择 **main** 并运行。看到绿色对勾后，点进运行记录，从 **Artifacts** 下载 **Arete-iPhone**。公开仓库使用标准 macOS 运行器时构建分钟免费。[Arete 构建入口](https://github.com/demijade0813-maker/Arete/actions/workflows/arete-iphone.yml) · [GitHub 计费说明](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
 
 ## 使用自己的或借来的 Mac
 
@@ -44,7 +48,7 @@ ARETE_BUNDLE_ID = org.example.youralias.arete.youruniquesuffix
 
 顶部选你的 iPhone，点 **▶**，保持手机解锁。Xcode 显示运行成功后，手机会打开日臻。以后可以从主屏幕启动。如果系统提示所选签名尚未受信任，按手机提示在「设置 → 通用 → VPN 与设备管理」中核对并信任自己的开发者身份。
 
-免费 Personal Team 的描述文件有效期为七天。到期可连接同一台配置好的 Mac，用同一团队和标识符再次运行。首次安装前无需购买会员。这个源码包尚未在 Mac 或真机上构建，遇到编译错误时保存 Xcode Issue Navigator 中第一条红色错误，以便定位。[Apple 个人账户与签名有效期](https://developer.apple.com/help/account/basics/about-your-developer-account/)；[Apple 运行 App 指南](https://developer.apple.com/documentation/Xcode/running-your-app-on-simulated-or-physical-devices)
+免费 Personal Team 的描述文件有效期为七天。到期可连接同一台配置好的 Mac，用同一团队和标识符再次运行。首次安装前无需购买会员。云端 Mac 已通过真机目标 Release 构建，个人签名和手机安装仍需在你的设备上完成。[Apple 个人账户与签名有效期](https://developer.apple.com/help/account/basics/about-your-developer-account/)；[Apple 运行 App 指南](https://developer.apple.com/documentation/Xcode/running-your-app-on-simulated-or-physical-devices)
 
 ## 可选　从 Apple 健康读取睡眠
 

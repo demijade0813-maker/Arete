@@ -1,5 +1,9 @@
 # Arete｜日臻 · 进度
-下列阶段分别记录源码交付和验证范围。所有阶段的 iOS 构建与 XCTest 均因 Windows 缺少 Xcode 而为 Not Run。
+2026-12-06，完整工程已在 GitHub 标准 macOS 运行器上通过 iPhone Release 编译，生成了待签名的 `Arete.ipa`。真机安装与实际运行仍待验证。[云端构建记录](https://github.com/demijade0813-maker/Arete/actions/runs/47596317840)
+
+Sprint 08 补验已在 iPhone 16（iOS 18.5）模拟器执行。15 项单元测试和 2 项 UI 测试全部通过，无跳过。[模拟器运行记录](https://github.com/demijade0813-maker/Arete/actions/runs/47669522652)
+
+下表保留 2026-12-05 各阶段结束时的 Windows 验证记录。当时开发机没有 Xcode。云端补验结果见[测试报告](TEST_REPORT.md)。
 
 | 阶段 | 源码工作与检查 | Apple 验收 |
 |---|---|---|
