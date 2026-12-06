@@ -17,9 +17,15 @@ jobs:
       - name: Run XCTest and XCUITest
         run: |
           set -euo pipefail
-          xcodebuild -version
-          device=$(xcodebuild -project Arete.xcodeproj -scheme Arete -showdestinations | \
-            sed -nE '/platform:iOS Simulator,.*name:iPhone/ s/.*id:([0-9A-Fa-f-]{36}),.*/\1/p' | sed -n '1p')
+          device=""
+          for developer in "$(xcode-select -p)" /Applications/Xcode*.app/Contents/Developer; do
+            export DEVELOPER_DIR="$developer"
+            xcodebuild -version
+            destinations=$(xcodebuild -project Arete.xcodeproj -scheme Arete -showdestinations 2>&1) || continue
+            echo "$destinations"
+            device=$(echo "$destinations" | sed -nE '/platform:[[:space:]]*iOS Simulator,.*name:[[:space:]]*iPhone/ s/.*id:[[:space:]]*([0-9A-Fa-f-]{36})[, ].*/\1/p' | sed -n '1p')
+            if test -n "$device"; then break; fi
+          done
           test -n "$device"
           xcrun simctl boot "$device" || xcrun simctl bootstatus "$device"
           xcrun simctl bootstatus "$device" -b
