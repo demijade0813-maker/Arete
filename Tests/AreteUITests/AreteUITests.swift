@@ -18,7 +18,7 @@ final class AreteUITests: XCTestCase {
         for _ in 0..<4 where !save.isHittable { app.swipeUp() }
         save.tap()
         XCTAssertTrue(app.staticTexts["Walk"].waitForExistence(timeout: 4))
-        let state = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "今日记录")).first
+        let state = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "今日记录")).firstMatch
         state.tap(); app.buttons["已完成"].firstMatch.tap()
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS %@ OR value == %@", "已完成", "已完成")).firstMatch.exists)
     }
